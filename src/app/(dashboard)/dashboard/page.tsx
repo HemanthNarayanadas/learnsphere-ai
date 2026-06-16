@@ -12,13 +12,10 @@ import {
   TrendingUp,
   AlertTriangle,
   BookOpen,
-  Sparkles,
+  Zap,
   Trophy,
   Award,
-  Zap,
-  Target,
-  Calendar,
-  CalendarCheck
+  Target
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -131,6 +128,7 @@ export default function Dashboard() {
       icon: Flame,
       color: 'text-orange-400 bg-orange-500/10 border-orange-500/20 shadow-orange-500/5',
       accent: 'bg-gradient-to-r from-orange-500 to-amber-400',
+      hoverGlow: 'hover:shadow-[0_0_30px_rgba(249,115,22,0.25)] hover:border-orange-500/40',
       desc: 'Consecutive study days'
     },
     {
@@ -139,6 +137,7 @@ export default function Dashboard() {
       icon: GraduationCap,
       color: 'text-purple-400 bg-purple-500/10 border-purple-500/20 shadow-purple-500/5',
       accent: 'bg-gradient-to-r from-purple-500 to-pink-400',
+      hoverGlow: 'hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] hover:border-purple-500/40',
       desc: 'Assessments completed'
     },
     {
@@ -147,6 +146,7 @@ export default function Dashboard() {
       icon: CheckCircle,
       color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20 shadow-emerald-500/5',
       accent: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+      hoverGlow: 'hover:shadow-[0_0_30px_rgba(16,185,129,0.25)] hover:border-emerald-500/40',
       desc: 'Overall quiz accuracy'
     },
     {
@@ -155,6 +155,7 @@ export default function Dashboard() {
       icon: Clock,
       color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20 shadow-cyan-500/5',
       accent: 'bg-gradient-to-r from-cyan-500 to-blue-400',
+      hoverGlow: 'hover:shadow-[0_0_30px_rgba(6,182,212,0.25)] hover:border-cyan-500/40',
       desc: 'Active learning time'
     }
   ];
@@ -186,28 +187,28 @@ export default function Dashboard() {
   return (
     <div className="space-y-8 animate-fade-in pb-12">
       {/* 1. Welcoming Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl p-6 md:p-8 bg-gradient-to-r from-brand-indigo/20 via-brand-purple/20 to-brand-cyan/5 border border-white/10 shadow-2xl shadow-brand-indigo/10">
+      <div className="relative overflow-hidden rounded-3xl p-6 md:p-8 bg-gradient-to-r from-brand-indigo/25 via-brand-purple/20 to-brand-cyan/10 border border-brand-purple/30 shadow-2xl shadow-brand-indigo/15">
         {/* Glow decoration */}
-        <div className="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-brand-purple/20 blur-[120px] pointer-events-none" />
-        <div className="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-brand-indigo/15 blur-[100px] pointer-events-none" />
+        <div className="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-brand-purple/30 blur-[130px] pointer-events-none" />
+        <div className="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-brand-indigo/20 blur-[100px] pointer-events-none" />
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 relative z-10">
           <div className="space-y-3 flex-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-purple/20 border border-brand-purple/35 text-[10px] font-black text-brand-purple uppercase tracking-widest animate-pulse">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-purple/25 border border-brand-purple/40 text-[10px] font-black text-brand-purple uppercase tracking-widest animate-pulse">
               <Zap className="w-3.5 h-3.5" />
               <span>Personalized Assistant Dashboard</span>
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-white leading-tight">
               Ready to learn, Hemanth? 🚀
             </h2>
-            <p className="text-sm md:text-base text-gray-300 max-w-xl leading-relaxed">
+            <p className="text-sm md:text-base text-gray-200 max-w-xl leading-relaxed">
               Unlock interactive summaries, take customized practice quizzes, and let AI highlight memory gaps from your textbooks.
             </p>
           </div>
           
           {/* SVG Circular Progress Ring */}
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-black/40 border border-white/5 shrink-0 self-start md:self-auto">
-            <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-black/60 border border-white/10 shrink-0 self-start md:self-auto shadow-[0_0_20px_rgba(139,92,246,0.15)]">
+            <div className="relative w-16 h-16 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(139,92,246,0.3)] rounded-full">
               <svg className="w-full h-full transform -rotate-90">
                 {/* Background track */}
                 <circle
@@ -250,10 +251,10 @@ export default function Dashboard() {
           return (
             <div 
               key={idx} 
-              className="p-5 rounded-2xl glass-card flex items-start gap-4.5 relative overflow-hidden group border-white/5 hover:border-brand-purple/20 hover:scale-[1.01]"
+              className={`p-5 rounded-2xl glass-card flex items-start gap-4.5 relative overflow-hidden group border-white/5 hover:scale-[1.01] transition-all ${stat.hoverGlow}`}
             >
               {/* Highlight accent line */}
-              <span className={`absolute top-0 left-0 right-0 h-[3px] ${stat.accent} opacity-70 group-hover:opacity-100 transition-opacity`} />
+              <span className={`absolute top-0 left-0 right-0 h-[3px] ${stat.accent} opacity-80 group-hover:opacity-100 transition-opacity`} />
               
               <div className={`p-3.5 rounded-xl border ${stat.color} flex items-center justify-center group-hover:scale-105 transition-transform`}>
                 <Icon className="w-5.5 h-5.5" />
@@ -273,7 +274,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left Side: Area Chart Card (2 cols) */}
-        <div className="p-6 rounded-2xl glass-panel lg:col-span-2 flex flex-col justify-between border-white/5 relative">
+        <div className="p-6 rounded-2xl glass-panel lg:col-span-2 flex flex-col justify-between border-white/10 shadow-[0_0_30px_rgba(99,102,241,0.05)] hover:border-brand-indigo/30 transition-colors duration-300 relative">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-black text-white flex items-center gap-2">
@@ -289,31 +290,31 @@ export default function Dashboard() {
               <AreaChart data={studyChartData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorMins" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#818cf8" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#a78bfa" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.03)" vertical={false} />
-                <XAxis dataKey="name" stroke="#4b5563" fontSize={10} tickLine={false} axisLine={false} />
-                <YAxis stroke="#4b5563" fontSize={10} tickLine={false} axisLine={false} />
+                <XAxis dataKey="name" stroke="#64748b" fontSize={10} tickLine={false} axisLine={false} />
+                <YAxis stroke="#64748b" fontSize={10} tickLine={false} axisLine={false} />
                 <Tooltip 
                   contentStyle={{ 
-                    backgroundColor: 'rgba(15, 23, 42, 0.95)', 
-                    borderColor: 'rgba(99, 102, 241, 0.3)', 
+                    backgroundColor: 'rgba(8, 12, 22, 0.95)', 
+                    borderColor: 'rgba(167, 139, 250, 0.4)', 
                     borderRadius: '16px',
-                    backdropFilter: 'blur(12px)',
+                    backdropFilter: 'blur(16px)',
                     color: '#fff'
                   }}
-                  labelStyle={{ fontWeight: 'black', color: '#8b5cf6' }}
+                  labelStyle={{ fontWeight: 'black', color: '#a78bfa' }}
                 />
                 <Area 
                   type="monotone" 
                   dataKey="minutes" 
-                  stroke="#8b5cf6" 
+                  stroke="#a78bfa" 
                   strokeWidth={3} 
                   fillOpacity={1} 
                   fill="url(#colorMins)" 
-                  activeDot={{ r: 6, stroke: '#8b5cf6', strokeWidth: 2, fill: '#fff' }}
+                  activeDot={{ r: 6, stroke: '#a78bfa', strokeWidth: 2, fill: '#fff' }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -321,7 +322,7 @@ export default function Dashboard() {
         </div>
 
         {/* Right Side: XP Scholar progress & Weekly streak tracker */}
-        <div className="p-6 rounded-2xl glass-panel border-white/5 flex flex-col justify-between">
+        <div className="p-6 rounded-2xl glass-panel border-white/10 shadow-[0_0_30px_rgba(167,139,250,0.05)] hover:border-brand-purple/30 transition-colors duration-300 flex flex-col justify-between">
           <div className="space-y-6">
             <h3 className="text-lg font-black text-white flex items-center gap-2">
               <Trophy className="w-5 h-5 text-yellow-400" />
@@ -361,7 +362,7 @@ export default function Dashboard() {
                       className={`
                         flex flex-col items-center gap-1.5 p-2 rounded-xl border text-center transition-all
                         ${isToday 
-                          ? 'border-brand-purple bg-brand-purple/10 text-white' 
+                          ? 'border-brand-purple bg-brand-purple/10 text-white shadow-[0_0_10px_rgba(167,139,250,0.15)]' 
                           : isStreakDay 
                             ? 'border-orange-500/35 bg-orange-500/10 text-orange-400' 
                             : 'border-white/5 bg-white/[0.01] text-gray-500'
@@ -371,7 +372,7 @@ export default function Dashboard() {
                       <span className="text-[9px] font-bold uppercase">{day}</span>
                       <div className="w-6 h-6 rounded-lg flex items-center justify-center">
                         {isStreakDay || (isToday && progress.totalStudyTimeMinutes > 0) ? (
-                          <Flame className="w-4 h-4 text-orange-500 fill-orange-500/20 animate-pulse" />
+                          <Flame className="w-4 h-4 text-orange-400 fill-orange-500/10 animate-pulse" />
                         ) : (
                           <div className={`w-2.5 h-2.5 rounded-full ${isToday ? 'bg-brand-purple' : 'bg-gray-700'}`} />
                         )}
@@ -392,7 +393,7 @@ export default function Dashboard() {
                     className={`
                       flex-1 p-2 rounded-xl border flex flex-col items-center gap-1 text-center transition-all
                       ${ach.unlocked 
-                        ? 'bg-brand-purple/10 border-brand-purple/20 text-white' 
+                        ? 'bg-brand-purple/10 border-brand-purple/20 text-white shadow-[0_0_10px_rgba(167,139,250,0.1)]' 
                         : 'bg-white/[0.01] border-white/5 opacity-40'
                       }
                     `}
@@ -414,7 +415,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Recent Library Items Grid (2 cols) */}
-        <div className="p-6 rounded-2xl glass-panel lg:col-span-2 flex flex-col justify-between border-white/5">
+        <div className="p-6 rounded-2xl glass-panel lg:col-span-2 flex flex-col justify-between border-white/10 shadow-[0_0_30px_rgba(99,102,241,0.05)] hover:border-brand-indigo/30 transition-colors duration-300">
           <div>
             <div className="flex items-center justify-between mb-6">
               <div>
@@ -434,7 +435,7 @@ export default function Dashboard() {
             </div>
 
             {docs.length === 0 ? (
-              <div className="py-12 text-center text-gray-500 border border-dashed border-white/5 rounded-2xl">
+              <div className="py-12 text-center text-gray-500 border border-dashed border-white/10 rounded-2xl">
                 <BookOpen className="w-8 h-8 mx-auto mb-2.5 text-gray-600 animate-pulse" />
                 <h4 className="font-bold text-white text-sm">No course materials yet</h4>
                 <p className="text-xs max-w-xs mx-auto mt-1 leading-normal">Upload study files in PDF format to start compiling notes, study cards, and tests.</p>
@@ -450,7 +451,7 @@ export default function Dashboard() {
                 {docs.slice(0, 4).map((doc) => (
                   <div 
                     key={doc.id} 
-                    className="p-4 rounded-xl bg-white/5 border border-white/5 flex flex-col justify-between gap-4 hover:border-brand-indigo/35 hover:bg-white/[0.08] transition-all group relative overflow-hidden"
+                    className="p-4 rounded-xl bg-white/5 border border-white/5 flex flex-col justify-between gap-4 hover:border-brand-indigo/35 hover:bg-white/[0.08] transition-all group relative overflow-hidden shadow-lg"
                   >
                     <div className="flex items-start gap-3.5">
                       <div className="w-10 h-10 rounded-xl bg-brand-indigo/15 border border-brand-indigo/25 flex items-center justify-center text-brand-indigo shrink-0">
@@ -486,7 +487,7 @@ export default function Dashboard() {
         </div>
 
         {/* Study recommendations (1 col) */}
-        <div className="p-6 rounded-2xl glass-panel border-white/5 flex flex-col justify-between">
+        <div className="p-6 rounded-2xl glass-panel border-white/10 shadow-[0_0_30px_rgba(167,139,250,0.05)] hover:border-brand-purple/30 transition-colors duration-300 flex flex-col justify-between">
           <div>
             <h3 className="text-lg font-black text-white flex items-center gap-2 mb-4">
               <AlertTriangle className="w-5 h-5 text-orange-400" />

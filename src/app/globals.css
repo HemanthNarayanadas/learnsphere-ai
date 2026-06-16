@@ -1,88 +1,113 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-purple: #8b5cf6;
-  --color-brand-indigo: #6366f1;
-  --color-brand-cyan: #06b6d4;
-  --color-brand-blue: #3b82f6;
+  --color-brand-purple: #a78bfa;
+  --color-brand-indigo: #818cf8;
+  --color-brand-cyan: #22d3ee;
+  --color-brand-blue: #60a5fa;
   
-  --color-dark-bg: #030712;
-  --color-dark-surface: #0b0f19;
-  --color-dark-border: #1f2937;
+  --color-dark-bg: #02040d;
+  --color-dark-surface: #080c16;
+  --color-dark-border: #1e293b;
   
-  --animate-fade-in: fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-slide-up: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-slide-in-right: slide-in-right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-fade-in: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-in-right: slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s infinite;
 
   @keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
   }
   @keyframes slide-up {
-    from { transform: translateY(15px); opacity: 0; }
+    from { transform: translateY(20px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
   @keyframes slide-in-right {
-    from { transform: translateX(20px); opacity: 0; }
+    from { transform: translateX(30px); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
   }
-  @keyframes glow {
-    from { box-shadow: 0 0 4px rgba(139, 92, 246, 0.2); }
-    to { box-shadow: 0 0 16px rgba(139, 92, 246, 0.6); }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(139, 92, 246, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.7); }
   }
 }
 
 :root {
-  --background: #030712;
-  --foreground: #f3f4f6;
+  --background: #02040d;
+  --foreground: #f8fafc;
   color-scheme: dark;
 }
 
 body {
-  background: radial-gradient(circle at 50% 0%, #0d122b 0%, #030712 70%);
+  background: radial-gradient(circle at 80% 20%, #1c1348 0%, #030512 60%, #010206 100%);
   color: var(--foreground);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* Glassmorphism Classes */
+/* Glassmorphism Styles */
 .glass-panel {
-  background: rgba(11, 15, 25, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 12, 22, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .glass-card {
-  background: rgba(17, 24, 39, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(13, 18, 30, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .glass-card:hover {
   background: rgba(17, 24, 39, 0.7);
-  border-color: rgba(99, 102, 241, 0.3);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+  border-color: rgba(167, 139, 250, 0.35);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6), 
+              0 0 20px rgba(167, 139, 250, 0.15);
 }
 
 .glass-input {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
   color: #fff;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .glass-input:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(99, 102, 241, 0.6);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 0 15px rgba(167, 139, 250, 0.25);
+}
+
+/* Neon Borders & Shadows */
+.neon-border-purple {
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  box-shadow: 0 0 15px rgba(167, 139, 250, 0.1);
+}
+
+.neon-border-cyan {
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.1);
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
 }
 
 /* Custom Scrollbars */
@@ -92,36 +117,41 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(3, 7, 18, 0.9);
+  background: rgba(2, 4, 13, 0.9);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.25);
 }
 
-/* Animations Helper */
-.animation-delay-100 {
-  animation-delay: 100ms;
+/* Text Gradients */
+.text-gradient-purple {
+  background: bg-gradient-to-r;
+  background-image: linear-gradient(to right, #c084fc, #a78bfa, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.animation-delay-200 {
-  animation-delay: 200ms;
+.text-gradient-cyan {
+  background: bg-gradient-to-r;
+  background-image: linear-gradient(to right, #22d3ee, #38bdf8, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.animation-delay-300 {
-  animation-delay: 300ms;
+/* Floating animation helper */
+.animate-float-slow {
+  animation: float 5s ease-in-out infinite;
 }
 
-/* Scroll-hide utility */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* Custom pulse glow */
+.pulse-glow-button {
+  animation: pulse-glow 2s infinite;
 }
